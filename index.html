@@ -25,7 +25,7 @@ body.dark .resetbtn:hover{background:#3a2a2f;border-color:#6b4a52}body.dark .str
 .ch{font-size:14px}.ch.checked{font-weight:700}.book b{font-size:16px}
 /* 간격 정리 */
 #bookView .view-section-head{margin-top:0}#books{margin-top:26px}
-.testaments{gap:14px}.progress{margin:14px 0 0}main{padding-bottom:40px}
+.testaments{gap:14px}.progress{margin:14px 0 0}#homeView .testaments{margin-bottom:14px}main{padding-bottom:40px}
 @media(max-width:680px){.hero>div:last-child{display:flex;flex-direction:column;align-items:flex-end;gap:12px}.mobileTheme{padding:2px 0}main{padding-bottom:28px}}
 /* 구약/신약 한자 아이콘 */
 .t-icon{font-weight:700}
@@ -128,6 +128,8 @@ body.dark .btn-main{color:#1b1810}
 <main><section id="homeView"><div class="hero"><div><div class="eyebrow">A QUIET DAILY JOURNEY</div><h1>말씀을 따라 걷는 시간</h1><p>오늘 한 장, 한 걸음씩 읽어가요.</p></div><div><div class="streak">✦　연속 읽기 0일</div></div></div>
 
 <button type="button" class="resume" id="resumeBtn" onclick="resume()" hidden><span class="r-label">이어 읽기</span><strong class="r-main"></strong><small class="r-sub"></small><span class="arrow">→</span></button>
+<div class="section-head"><div><h2>어디부터 읽어볼까요?</h2><p>구약과 신약을 선택해 책과 장을 둘러보세요.</p></div></div>
+<section class="testaments"><button class="testament old" onclick="openTestament('old')"><div class="t-top"><div class="t-title"><span class="t-icon">舊</span>구약</div><span class="arrow">↗</span></div><div class="t-sub">창세기부터 말라기까지　·　39권</div><div class="t-bottom"><span class="testament-read-count">읽은 장 0 / 929</span><span class="testament-read-percent">0% <span class="mini"><i></i></span></span></div></button><button class="testament new" onclick="openTestament('new')"><div class="t-top"><div class="t-title"><span class="t-icon">新</span>신약</div><span class="arrow">↗</span></div><div class="t-sub">마태복음부터 요한계시록까지　·　27권</div><div class="t-bottom"><span class="testament-read-count">읽은 장 0 / 260</span><span class="testament-read-percent">0% <span class="mini"><i></i></span></span></div></button></section>
 <section class="rec-card" aria-labelledby="recTitle">
 <div class="rec-head"><div><h2 id="recTitle">오늘의 추천 읽기</h2><p class="rec-sub">아직 안 읽은 곳부터 오늘 분량을 골라요.</p></div></div>
 <div class="rec-chips" role="group" aria-label="통독 프리셋"><button type="button" class="chip" data-plan="3" onclick="setPlan('3')">하루 3장<small>약 1년</small></button><button type="button" class="chip" data-plan="5" onclick="setPlan('5')">하루 5장<small>약 8개월</small></button><button type="button" class="chip" data-plan="psalm" onclick="setPlan('psalm')">시편·잠언 병행</button></div>
@@ -139,8 +141,6 @@ body.dark .btn-main{color:#1b1810}
 <p class="cal-legend"><i></i>읽은 날<b></b>오늘</p>
 </section>
 <section class="progress"><div class="progress-head"><strong>성경 완독 여정</strong><div class="progress-meta"><span class="percent">0%　<small>전체 기준</small></span><span class="remaining-head">완독까지 1,189장</span></div></div><div class="bar"><i></i></div><div class="stats"><div class="stat"><small>읽은 분량</small><b>0 <em>/ 1,189장</em></b></div><div class="stat"><small>완독까지 남은 장</small><b class="remaining-main">1,189 <em>장</em></b></div><div class="stat"><small>하루 3장</small><b class="days-at-3">약 397 <em>일</em></b></div><div class="stat"><small>하루 10장</small><b class="days-at-10">약 119 <em>일</em></b></div></div><div class="goal-row"><p class="goal-line"></p></div><div class="goal-foot"><p class="goal-sub"></p><button type="button" class="goal-edit" onclick="openGoalModal()">목표·회독 설정</button></div><div class="rounds-row"></div><div class="resetrow"><button class="resetbtn" onclick="exportData()">기록 백업 저장</button><button class="resetbtn" onclick="document.getElementById('importFile').click()">백업 불러오기</button><button class="resetbtn" onclick="openRoundModal()">회독 완료 기록하기</button><button class="resetbtn" onclick="resetProgress()">읽기 기록 초기화</button></div></section>
-<div class="section-head"><div><h2>어디부터 읽어볼까요?</h2><p>구약과 신약을 선택해 책과 장을 둘러보세요.</p></div></div>
-<section class="testaments"><button class="testament old" onclick="openTestament('old')"><div class="t-top"><div class="t-title"><span class="t-icon">舊</span>구약</div><span class="arrow">↗</span></div><div class="t-sub">창세기부터 말라기까지　·　39권</div><div class="t-bottom"><span class="testament-read-count">읽은 장 0 / 929</span><span class="testament-read-percent">0% <span class="mini"><i></i></span></span></div></button><button class="testament new" onclick="openTestament('new')"><div class="t-top"><div class="t-title"><span class="t-icon">新</span>신약</div><span class="arrow">↗</span></div><div class="t-sub">마태복음부터 요한계시록까지　·　27권</div><div class="t-bottom"><span class="testament-read-count">읽은 장 0 / 260</span><span class="testament-read-percent">0% <span class="mini"><i></i></span></span></div></button></section>
 
 </section><section id="bookView" style="display:none"><div class="section-head view-section-head"><div class="view-header"><div class="view-nav"><button class="link navbtn" onclick="showHome()">← 처음으로</button><button class="link navbtn" id="switchTestament" onclick="switchTestament()">신약으로 →</button></div><h2 id="testamentHeading">구약</h2><p id="testamentSub">성경책을 선택해 읽은 장을 표시해요.</p></div></div><div id="books" class="section-head"><div><h2>성경책</h2><p>약자를 눌러 해당 책으로 이동해요.</p></div></div>
 <div class="books" id="oldBooks"></div><div class="books newbooks" id="newBooks" style="margin-top:9px"></div>
