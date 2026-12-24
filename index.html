@@ -43,19 +43,116 @@ body.dark .new .t-icon{background:#5d3b49;color:#fbdce6;box-shadow:inset 0 0 0 1
 /* 완독한 책: 배경색 강조 없이 십자가 + 꽉 찬 진행바만 */
 .book.done:not(.active):not(:hover){background:var(--card);border-color:#e9edef}
 body.dark .book.done:not(.active):not(:hover){border-color:var(--line)}
+/* ===== v2: 오늘의 추천 · 잔디 달력 · 회독/목표 · 모달 ===== */
+:root{--cal-read:#f3ead8;--cal-read-line:#e2d1ae;--cal-read-ink:#7c5c28}
+body.dark{--cal-read:#3b3323;--cal-read-line:#685737;--cal-read-ink:#f1dcae}
+.rec-card,.cal-card{border:1px solid var(--line);border-radius:17px;padding:18px 20px 16px;margin:0 0 14px;background:var(--card)}
+.rec-head,.cal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.rec-card h2,.cal-card h2{font-size:15px;margin:0 0 3px;letter-spacing:-.02em}
+.rec-sub,.cal-sum{font-size:11px;color:var(--muted);margin:0}
+.rec-chips{display:flex;gap:7px;flex-wrap:wrap;margin:13px 0 12px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 12px;font-size:12px;color:var(--muted);line-height:1.2;transition:.15s}
+.chip small{font-size:10px;color:#a2aaae;margin-left:3px}
+.chip:hover{border-color:#b9c8d0;color:var(--ink)}
+.chip.on{background:var(--blue2);border-color:#a9c6d6;color:var(--blue);font-weight:650}
+body.dark .chip:hover{border-color:#55707d}
+body.dark .chip.on{border-color:#4b6d7e}
+.rec-go{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;border:1px solid #e2d9c6;background:linear-gradient(110deg,#faf5ea,var(--card) 80%);border-radius:13px;padding:13px 15px;font-size:14px;font-weight:650;letter-spacing:-.02em;color:var(--ink);transition:.15s}
+.rec-go:hover{border-color:var(--gold);transform:translateY(-1px)}
+.rec-go:disabled{opacity:.65;cursor:default;transform:none}
+.rec-go .rec-arrow{font-size:12px;color:#9b8051;font-weight:600;white-space:nowrap}
+body.dark .rec-go{background:linear-gradient(110deg,#2a2620,var(--card) 80%);border-color:#5e5238}
+body.dark .rec-go .rec-arrow{color:var(--gold)}
+.cal-nav{display:flex;align-items:center;gap:4px;flex:0 0 auto}
+.cal-btn{width:28px;height:28px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--muted);font-size:15px;line-height:1;display:grid;place-items:center;padding:0}
+.cal-btn:hover:not(:disabled){border-color:#aebfc7;color:var(--ink)}
+.cal-btn:disabled{opacity:.3;cursor:default}
+.cal-month{font-size:12px;font-weight:650;min-width:82px;text-align:center;letter-spacing:-.01em}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:12px}
+.cal-week{font-size:10px;color:#9aa5ab;text-align:center;padding-bottom:2px}
+.cal-blank{aspect-ratio:1/.92}
+.cal-cell{position:relative;aspect-ratio:1/.92;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#7f8c93;border:1px solid transparent}
+.cal-cell.future{color:#b7c0c5}
+.cal-cell.read{background:var(--cal-read);border-color:var(--cal-read-line);color:var(--cal-read-ink);font-weight:700}
+.cal-cell.read:after{content:"";position:absolute;left:50%;bottom:4px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--gold)}
+.cal-cell.today{border-color:var(--gold);box-shadow:inset 0 0 0 1.5px var(--gold);color:var(--ink);font-weight:700}
+.cal-cell.read.today{color:var(--cal-read-ink)}
+.cal-legend{display:flex;align-items:center;gap:6px;font-size:10px;color:#9aa5ab;margin:9px 0 0;justify-content:flex-end}
+.cal-legend i{display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--cal-read);border:1px solid var(--cal-read-line)}
+.cal-legend b{display:inline-block;width:10px;height:10px;border-radius:3px;border:1.5px solid var(--gold);margin-left:6px}
+.goal-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px}
+.goal-row .goal-line{margin:0;font-size:12px;color:var(--ink);font-weight:600;letter-spacing:-.01em}
+.goal-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:5px}
+.goal-foot .goal-sub{margin:0;flex:1 1 auto}
+.goal-edit{flex:0 0 auto;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 10px;font-size:11px;color:var(--muted)}
+.goal-edit:hover{border-color:#aebfc7;color:var(--ink)}
+.goal-sub{margin:5px 0 0;font-size:11px;color:var(--muted)}
+.rounds-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.rounds-row:empty{display:none}
+.round-chip{display:inline-flex;align-items:center;gap:4px;font-size:11px;border-radius:999px;padding:4px 9px;border:1px solid var(--cal-read-line);background:var(--cal-read);color:var(--cal-read-ink);font-weight:600}
+.round-chip.cur{border-color:var(--line);background:var(--soft);color:var(--muted);font-weight:500}
+.modal-back{position:fixed;inset:0;background:#12212b66;display:flex;align-items:center;justify-content:center;padding:18px;z-index:100}
+.modal-back[hidden]{display:none}
+.modal{width:100%;max-width:400px;max-height:86vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 50px #0c1a2440}
+.modal-head{display:flex;justify-content:space-between;align-items:center;padding:16px 18px 0}
+.modal-head h3{margin:0;font-size:16px;letter-spacing:-.02em}
+.modal-x{border:0;background:none;font-size:22px;line-height:1;color:var(--muted);padding:2px 4px}
+.modal-body{padding:12px 18px 4px}
+.field-label{display:block;font-size:12px;font-weight:650;margin:6px 0 6px}
+.field-label small{font-weight:450;color:var(--muted)}
+.field{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);padding:10px 12px;font:inherit;font-size:14px}
+.field:focus{outline:2px solid var(--blue);outline-offset:-1px;border-color:transparent}
+.field-hint{font-size:11px;color:var(--muted);margin:7px 0 0;line-height:1.5}
+.check-line{display:flex;align-items:flex-start;gap:8px;font-size:13px;margin:14px 0 0;line-height:1.45;cursor:pointer}
+.check-line input{margin:2px 0 0;accent-color:var(--gold);width:16px;height:16px;flex:0 0 auto}
+.round-lead{font-size:13px;line-height:1.55;margin:2px 0 12px;color:var(--ink)}
+.round-history{margin:16px 0 4px;border-top:1px solid var(--line);padding-top:12px}
+.round-history h4{margin:0 0 8px;font-size:12px;color:var(--muted);font-weight:650}
+.rh-item{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.rh-item:last-child{border-bottom:0}
+.rh-del{border:0;background:none;color:#a58a8a;font-size:11px;padding:2px 4px;text-decoration:underline}
+.rh-empty{font-size:12px;color:var(--muted);margin:0}
+.rh-fresh{margin:10px 0 0;border:1px solid var(--line);background:var(--soft);border-radius:9px;padding:7px 10px;font-size:11px;color:var(--muted)}
+.modal-foot{display:flex;justify-content:flex-end;gap:8px;padding:14px 18px 16px}
+.btn-ghost,.btn-main{border-radius:10px;padding:9px 14px;font-size:13px;font-weight:600}
+.btn-ghost{border:1px solid var(--line);background:var(--card);color:var(--muted)}
+.btn-main{border:1px solid #b99a63;background:var(--gold);color:#fff}
+body.dark .btn-main{color:#1b1810}
+.footer-ver{font-size:10px;color:#b3babc;letter-spacing:.03em}
+@media(max-width:680px){.rec-card,.cal-card{padding:15px 15px 13px;border-radius:15px}.rec-go{font-size:13px;padding:12px 13px}.chip{padding:6px 10px;font-size:11px}.cal-grid{gap:3px}.cal-cell{font-size:11px;border-radius:8px}.cal-cell.read:after{bottom:3px}.cal-month{min-width:74px;font-size:11px}.goal-row .goal-line{font-size:12px}}
 </style>
 </head>
 <body><script>try{if(localStorage.getItem("bibleTheme")==="dark")document.body.classList.add("dark")}catch(e){}</script><div class="app"><header class="top"><button class="brand" onclick="showHome()" aria-label="메인 화면으로"><span class="mark"><img src="./icons/icon-192.png" alt=""></span>말씀의 길</button><div class="topright"><span class="tagline">나의 읽기 기록　·　꾸준히, 천천히　</span><button class="link" id="themeToggle" onclick="toggleTheme()">◐ 다크모드</button></div></header>
 <main><section id="homeView"><div class="hero"><div><div class="eyebrow">A QUIET DAILY JOURNEY</div><h1>말씀을 따라 걷는 시간</h1><p>오늘 한 장, 한 걸음씩 읽어가요.</p></div><div><div class="streak">✦　연속 읽기 0일</div></div></div>
 
 <button type="button" class="resume" id="resumeBtn" onclick="resume()" hidden><span class="r-label">이어 읽기</span><strong class="r-main"></strong><small class="r-sub"></small><span class="arrow">→</span></button>
+<section class="rec-card" aria-labelledby="recTitle">
+<div class="rec-head"><div><h2 id="recTitle">오늘의 추천 읽기</h2><p class="rec-sub">아직 안 읽은 곳부터 오늘 분량을 골라요.</p></div></div>
+<div class="rec-chips" role="group" aria-label="통독 프리셋"><button type="button" class="chip" data-plan="3" onclick="setPlan('3')">하루 3장<small>약 1년</small></button><button type="button" class="chip" data-plan="5" onclick="setPlan('5')">하루 5장<small>약 8개월</small></button><button type="button" class="chip" data-plan="psalm" onclick="setPlan('psalm')">시편·잠언 병행</button></div>
+<button type="button" class="rec-go" id="recGo" onclick="openRecommendation()"><span id="recText">오늘: 창세기 1~3장</span> <span class="rec-arrow">바로 열기 →</span></button>
+</section>
+<section class="cal-card" aria-labelledby="calTitle">
+<div class="cal-head"><div><h2 id="calTitle">이번 달 읽기</h2><p class="cal-sum" id="calSum">이번 달 0일 읽었어요 · 누적 0일</p></div><div class="cal-nav"><button type="button" class="cal-btn" id="calPrev" onclick="moveCal(-1)" aria-label="이전 달">‹</button><strong class="cal-month" id="calMonth"></strong><button type="button" class="cal-btn" id="calNext" onclick="moveCal(1)" aria-label="다음 달">›</button></div></div>
+<div class="cal-grid" id="calGrid" role="grid" aria-label="읽기 달력"></div>
+<p class="cal-legend"><i></i>읽은 날<b></b>오늘</p>
+</section>
+<section class="progress"><div class="progress-head"><strong>성경 완독 여정</strong><div class="progress-meta"><span class="percent">0%　<small>전체 기준</small></span><span class="remaining-head">완독까지 1,189장</span></div></div><div class="bar"><i></i></div><div class="stats"><div class="stat"><small>읽은 분량</small><b>0 <em>/ 1,189장</em></b></div><div class="stat"><small>완독까지 남은 장</small><b class="remaining-main">1,189 <em>장</em></b></div><div class="stat"><small>하루 3장</small><b class="days-at-3">약 397 <em>일</em></b></div><div class="stat"><small>하루 10장</small><b class="days-at-10">약 119 <em>일</em></b></div></div><div class="goal-row"><p class="goal-line"></p></div><div class="goal-foot"><p class="goal-sub"></p><button type="button" class="goal-edit" onclick="openGoalModal()">목표·회독 설정</button></div><div class="rounds-row"></div><div class="resetrow"><button class="resetbtn" onclick="exportData()">기록 백업 저장</button><button class="resetbtn" onclick="document.getElementById('importFile').click()">백업 불러오기</button><button class="resetbtn" onclick="openRoundModal()">회독 완료 기록하기</button><button class="resetbtn" onclick="resetProgress()">읽기 기록 초기화</button></div></section>
 <div class="section-head"><div><h2>어디부터 읽어볼까요?</h2><p>구약과 신약을 선택해 책과 장을 둘러보세요.</p></div></div>
 <section class="testaments"><button class="testament old" onclick="openTestament('old')"><div class="t-top"><div class="t-title"><span class="t-icon">舊</span>구약</div><span class="arrow">↗</span></div><div class="t-sub">창세기부터 말라기까지　·　39권</div><div class="t-bottom"><span class="testament-read-count">읽은 장 0 / 929</span><span class="testament-read-percent">0% <span class="mini"><i></i></span></span></div></button><button class="testament new" onclick="openTestament('new')"><div class="t-top"><div class="t-title"><span class="t-icon">新</span>신약</div><span class="arrow">↗</span></div><div class="t-sub">마태복음부터 요한계시록까지　·　27권</div><div class="t-bottom"><span class="testament-read-count">읽은 장 0 / 260</span><span class="testament-read-percent">0% <span class="mini"><i></i></span></span></div></button></section>
-<section class="progress"><div class="progress-head"><strong>성경 완독 여정</strong><div class="progress-meta"><span class="percent">0%　<small>전체 기준</small></span><span class="remaining-head">완독까지 1,189장</span></div></div><div class="bar"><i></i></div><div class="stats"><div class="stat"><small>읽은 분량</small><b>0 <em>/ 1,189장</em></b></div><div class="stat"><small>완독까지 남은 장</small><b class="remaining-main">1,189 <em>장</em></b></div><div class="stat"><small>하루 3장</small><b class="days-at-3">약 397 <em>일</em></b></div><div class="stat"><small>하루 10장</small><b class="days-at-10">약 119 <em>일</em></b></div></div><p class="goal-line"></p><div class="resetrow"><button class="resetbtn" onclick="exportData()">기록 백업 저장</button><button class="resetbtn" onclick="document.getElementById('importFile').click()">백업 불러오기</button><button class="resetbtn" onclick="resetProgress()">읽기 기록 초기화</button></div></section>
+
 </section><section id="bookView" style="display:none"><div class="section-head view-section-head"><div class="view-header"><div class="view-nav"><button class="link navbtn" onclick="showHome()">← 처음으로</button><button class="link navbtn" id="switchTestament" onclick="switchTestament()">신약으로 →</button></div><h2 id="testamentHeading">구약</h2><p id="testamentSub">성경책을 선택해 읽은 장을 표시해요.</p></div></div><div id="books" class="section-head"><div><h2>성경책</h2><p>약자를 눌러 해당 책으로 이동해요.</p></div></div>
 <div class="books" id="oldBooks"></div><div class="books newbooks" id="newBooks" style="margin-top:9px"></div>
 <section class="chapters" id="chapterPanel"><div class="chapter-title"><strong id="bookName">창세기 <span style="color:#89959b;font-weight:450">· 50장</span></strong><span>읽은 장을 표시해보세요</span></div><div class="coach" id="coach" hidden><span>💡 번호를 <b>꾹 누른 채 옆으로 쓸면</b> 여러 장을 한 번에 체크해요. 그냥 밀면 스크롤됩니다.</span><button type="button" onclick="closeCoach()">알겠어요</button></div><div class="chapter-grid" id="chapterGrid"></div><p class="hint">번호를 누르거나, 꾹 누른 채 쓸어 여러 장을 한 번에 체크할 수 있어요. 이미 읽은 구간을 쓸면 한 번에 해제돼요.</p></section><div id="pageProgress"></div></section>
-</main><footer class="footer"><span>말씀의 길　·　나만의 성경 읽기 기록</span><a class="contact-link" href="mailto:dreaminrealist523@gmail.com?subject=%EB%A7%90%EC%94%80%EC%9D%98%20%EA%B8%B8%20%EB%AC%B8%EC%9D%98">문의 사항 보내기</a></footer></div><div class="toast" id="toast"></div><input type="file" id="importFile" accept=".json,application/json" hidden onchange="importData(this.files[0]);this.value=''">
+</main><footer class="footer"><span>말씀의 길　·　나만의 성경 읽기 기록</span><span class="footer-ver">v2.0</span></footer></div><div class="modal-back" id="goalModal" hidden onclick="if(event.target===this)closeModal('goalModal')">
+<div class="modal" role="dialog" aria-modal="true" aria-labelledby="goalTitle"><div class="modal-head"><h3 id="goalTitle">목표 · 회독 설정</h3><button type="button" class="modal-x" onclick="closeModal('goalModal')" aria-label="닫기">×</button></div>
+<div class="modal-body"><label class="field-label" for="birthYearInput">출생연도 <small>(선택)</small></label><input id="birthYearInput" class="field" type="number" inputmode="numeric" min="1900" max="2100" placeholder="예: 1989" oninput="previewGoal()"><p class="field-hint" id="goalPreview">비워 두면 나이 목표 없이 회독 수만 보여 드려요.</p>
+<div class="round-history" id="roundHistory"></div></div>
+<div class="modal-foot"><button type="button" class="btn-ghost" onclick="closeModal('goalModal')">닫기</button><button type="button" class="btn-main" onclick="saveGoal()">저장</button></div></div></div>
+<div class="modal-back" id="roundModal" hidden onclick="if(event.target===this)closeModal('roundModal')">
+<div class="modal" role="dialog" aria-modal="true" aria-labelledby="roundTitle"><div class="modal-head"><h3 id="roundTitle">회독 완료 기록하기</h3><button type="button" class="modal-x" onclick="closeModal('roundModal')" aria-label="닫기">×</button></div>
+<div class="modal-body"><p class="round-lead" id="roundLead"></p><label class="field-label" for="roundNote">한 줄 메모 <small>(선택)</small></label><input id="roundNote" class="field" type="text" maxlength="40" placeholder="예: 우리말성경으로 1독"><label class="check-line"><input type="checkbox" id="roundReset"> 기록 후 새 회독으로 깔끔하게 시작하기</label><p class="field-hint">장 체크만 비워요. 달력 잔디·연속 읽기·회독 히스토리는 그대로 남아요.</p></div>
+<div class="modal-foot"><button type="button" class="btn-ghost" onclick="closeModal('roundModal')">취소</button><button type="button" class="btn-main" onclick="confirmRound()">기록하기</button></div></div></div>
+<div class="toast" id="toast"></div><input type="file" id="importFile" accept=".json,application/json" hidden onchange="importData(this.files[0]);this.value=''">
 <script>
 const old=[['창','창세기',50],['출','출애굽기',40],['레','레위기',27],['민','민수기',36],['신','신명기',34],['수','여호수아',24],['삿','사사기',21],['룻','룻기',4],['삼상','사무엘상',31],['삼하','사무엘하',24],['왕상','열왕기상',22],['왕하','열왕기하',25],['대상','역대상',29],['대하','역대하',36],['스','에스라',10],['느','느헤미야',13],['에','에스더',10],['욥','욥기',42],['시','시편',150],['잠','잠언',31],['전','전도서',12],['아','아가',8],['사','이사야',66],['렘','예레미야',52],['애','예레미야애가',5],['겔','에스겔',48],['단','다니엘',12],['호','호세아',14],['욜','요엘',3],['암','아모스',9],['옵','오바댜',1],['욘','요나',4],['미','미가',7],['나','나훔',3],['합','하박국',3],['습','스바냐',3],['학','학개',2],['슥','스가랴',14],['말','말라기',4]];
 const ne=[['마','마태복음',28],['막','마가복음',16],['눅','누가복음',24],['요','요한복음',21],['행','사도행전',28],['롬','로마서',16],['고전','고린도전서',16],['고후','고린도후서',13],['갈','갈라디아서',6],['엡','에베소서',6],['빌','빌립보서',4],['골','골로새서',4],['살전','데살로니가전서',5],['살후','데살로니가후서',3],['딤전','디모데전서',6],['딤후','디모데후서',4],['딛','디도서',3],['몬','빌레몬서',1],['히','히브리서',13],['약','야고보서',5],['벧전','베드로전서',5],['벧후','베드로후서',3],['요일','요한일서',5],['요이','요한이서',1],['요삼','요한삼서',1],['유','유다서',1],['계','요한계시록',22]];
@@ -73,6 +170,13 @@ let progress=sanitizeProgress(loadJSON(KEY_PROGRESS,{}));
 let readDays=sanitizeDays(loadJSON(KEY_DAYS,[]));
 let last=loadJSON(KEY_LAST,null);if(!Array.isArray(last)||!allBooks.some(b=>b[0]===last[0])||!Number.isInteger(last[1]))last=null;
 let current=['창','창세기',50],activeTestament='old';
+const TOTAL_CHAPTERS=allBooks.reduce((n,b)=>n+b[2],0);
+const KEY_ROUNDS='bibleRounds',KEY_PROFILE='bibleProfile',KEY_NOTIFIED='bibleDoneNotified';
+const PLANS=['3','5','psalm'];
+function sanitizeRounds(raw){if(!Array.isArray(raw))return [];const seen=new Set(),out=[];raw.forEach(r=>{if(!r||typeof r!=='object')return;const n=Number(r.round);if(!Number.isInteger(n)||n<1||seen.has(n))return;seen.add(n);out.push({round:n,completedAt:typeof r.completedAt==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(r.completedAt)?r.completedAt:'',note:typeof r.note==='string'?r.note.slice(0,60):''})});return out.sort((a,b)=>a.round-b.round)}
+function sanitizeProfile(raw){const p={birthYear:null,plan:'3'};if(raw&&typeof raw==='object'){const y=Number(raw.birthYear);if(Number.isInteger(y)&&y>=1900&&y<=2100)p.birthYear=y;if(PLANS.includes(raw.plan))p.plan=raw.plan}return p}
+let rounds=sanitizeRounds(loadJSON(KEY_ROUNDS,[]));
+let profile=sanitizeProfile(loadJSON(KEY_PROFILE,{}));
 
 /* ---------- 연속 읽기 ---------- */
 function localStamp(d=new Date()){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
@@ -81,7 +185,7 @@ function updateStreak(){const today=localStamp(),days=new Set(readDays);let curs
 
 /* ---------- 요약 ---------- */
 function updateTestamentSummary(){[[old,'.testament.old'],[ne,'.testament.new']].forEach(([books,selector])=>{const total=books.reduce((n,b)=>n+b[2],0),read=books.reduce((sum,b)=>sum+(progress[b[0]]||[]).length,0),pct=Math.round(read/total*100),card=document.querySelector(selector);card.querySelector('.testament-read-count').textContent='읽은 장 '+read+' / '+total;const label=card.querySelector('.testament-read-percent');label.childNodes[0].nodeValue=pct+'% ';label.querySelector('.mini i').style.width=pct+'%'})}
-function updateSummary(){const total=allBooks.reduce((n,b)=>n+b[2],0),read=Object.values(progress).reduce((n,a)=>n+a.length,0),remaining=Math.max(0,total-read),pct=Math.round(read/total*100);document.querySelectorAll('.progress').forEach(panel=>{panel.querySelector('.stat b').innerHTML=read+' <em>/ '+total.toLocaleString()+'장</em>';panel.querySelector('.remaining-main').innerHTML=remaining.toLocaleString()+' <em>장</em>';panel.querySelector('.days-at-3').innerHTML='약 '+Math.ceil(remaining/3).toLocaleString()+' <em>일</em>';panel.querySelector('.days-at-10').innerHTML='약 '+Math.ceil(remaining/10).toLocaleString()+' <em>일</em>';panel.querySelector('.percent').innerHTML=pct+'%　<small>전체 기준</small>';panel.querySelector('.remaining-head').textContent='완독까지 '+remaining.toLocaleString()+'장';panel.querySelector('.bar i').style.width=pct+'%';const g=panel.querySelector('.goal-line');if(g)g.textContent=goalText(remaining)})}
+function updateSummary(){const total=allBooks.reduce((n,b)=>n+b[2],0),read=Object.values(progress).reduce((n,a)=>n+a.length,0),remaining=Math.max(0,total-read),pct=Math.round(read/total*100);document.querySelectorAll('.progress').forEach(panel=>{panel.querySelector('.stat b').innerHTML=read+' <em>/ '+total.toLocaleString()+'장</em>';panel.querySelector('.remaining-main').innerHTML=remaining.toLocaleString()+' <em>장</em>';panel.querySelector('.days-at-3').innerHTML='약 '+Math.ceil(remaining/3).toLocaleString()+' <em>일</em>';panel.querySelector('.days-at-10').innerHTML='약 '+Math.ceil(remaining/10).toLocaleString()+' <em>일</em>';panel.querySelector('.percent').innerHTML=pct+'%　<small>전체 기준</small>';panel.querySelector('.remaining-head').textContent='완독까지 '+remaining.toLocaleString()+'장';panel.querySelector('.bar i').style.width=pct+'%';});updateGoalLine();updateRoundsRow();updateCalendar();updateRecommendation()}
 function isDone(b){return (progress[b[0]]||[]).length>=b[2]}
 function isStarted(b){return (progress[b[0]]||[]).length>0}
 function updateBookDone(){[['#oldBooks',old],['#newBooks',ne]].forEach(([selector,books])=>{document.querySelectorAll(selector+' .book').forEach((el,i)=>{const b=books[i];el.classList.toggle('done',isDone(b));el.classList.toggle('started',isStarted(b));el.style.setProperty('--readPct',Math.round((progress[b[0]]||[]).length/b[2]*100)+'%')})})}
@@ -97,7 +201,7 @@ function endPress(){clearTimeout(timer);timer=null;pressed=false;drag=false;pid=
 function renderChapters(){endPress();document.getElementById('bookName').innerHTML=`${current[1]} <span style="color:#89959b;font-weight:450">· ${current[2]}장</span>`;grid.classList.toggle('new-testament',ne.some(b=>b[0]===current[0]));const done=new Set(progress[current[0]]||[]);grid.innerHTML=Array.from({length:current[2]},(_,i)=>{const n=i+1,on=done.has(n);return `<button type="button" class="ch ${on?'checked':''}" data-n="${n}" aria-pressed="${on}" aria-label="${current[1]} ${n}장">${n}</button>`}).join('')}
 
 /* 구간 적용: 구간이 전부 체크돼 있으면 해제, 아니면 전부 체크 (한 장도 같은 규칙) */
-function applyRange(lo,hi){const snap=[JSON.stringify(progress),JSON.stringify(readDays),JSON.stringify(last)];const key=current[0],set=new Set(progress[key]||[]);let allOn=true;for(let n=lo;n<=hi;n++){if(!set.has(n)){allOn=false;break}}for(let n=lo;n<=hi;n++){if(allOn)set.delete(n);else set.add(n)}if(set.size)progress[key]=[...set].sort((a,b)=>a-b);else delete progress[key];for(let n=lo;n<=hi;n++){const el=grid.querySelector(`[data-n="${n}"]`);if(el)setChecked(el,!allOn)}saveJSON(KEY_PROGRESS,progress);if(!allOn){recordReading();last=[key,hi];saveJSON(KEY_LAST,last)}updateBookDone();updateSummary();updateTestamentSummary();if(hi>lo)toast((hi-lo+1)+(allOn?'장 해제했어요':'장 체크했어요'),'되돌리기',()=>undo(snap))}
+function applyRange(lo,hi){const snap=[JSON.stringify(progress),JSON.stringify(readDays),JSON.stringify(last)];const key=current[0],set=new Set(progress[key]||[]);let allOn=true;for(let n=lo;n<=hi;n++){if(!set.has(n)){allOn=false;break}}for(let n=lo;n<=hi;n++){if(allOn)set.delete(n);else set.add(n)}if(set.size)progress[key]=[...set].sort((a,b)=>a-b);else delete progress[key];for(let n=lo;n<=hi;n++){const el=grid.querySelector(`[data-n="${n}"]`);if(el)setChecked(el,!allOn)}saveJSON(KEY_PROGRESS,progress);if(!allOn){recordReading();last=[key,hi];saveJSON(KEY_LAST,last)}updateBookDone();updateSummary();updateTestamentSummary();if(!allOn)maybeCelebrate();if(hi>lo)toast((hi-lo+1)+(allOn?'장 해제했어요':'장 체크했어요'),'되돌리기',()=>undo(snap))}
 
 /* 포인터: 마우스는 바로 드래그, 터치는 꾹 누르면(350ms) 드래그 시작, 그 전에 움직이면 일반 스크롤 */
 grid.addEventListener('pointerdown',e=>{if(e.button!==0)return;const el=e.target.closest('.ch');if(!el)return;endPress();pressed=true;start=end=+el.dataset.n;pid=e.pointerId;sx=e.clientX;sy=e.clientY;if(e.pointerType==='mouse'){e.preventDefault();drag=true;try{grid.setPointerCapture(pid)}catch(_){}paint()}else{timer=setTimeout(()=>{if(!pressed)return;drag=true;try{grid.setPointerCapture(pid)}catch(_){}paint();if(navigator.vibrate)navigator.vibrate(12)},350)}});
@@ -130,13 +234,45 @@ let resumeTarget=null;
 function updateResume(){const btn=document.getElementById('resumeBtn');resumeTarget=null;if(last){const i=allBooks.findIndex(b=>b[0]===last[0]),b=allBooks[i];if(last[1]<b[2])resumeTarget=[b[0],last[1]+1];else if(allBooks[i+1])resumeTarget=[allBooks[i+1][0],1]}if(!resumeTarget){btn.hidden=true;return}const tb=allBooks.find(x=>x[0]===resumeTarget[0]),lb=allBooks.find(x=>x[0]===last[0]);btn.hidden=false;btn.querySelector('.r-main').textContent=tb[1]+' '+resumeTarget[1]+'장';btn.querySelector('.r-sub').textContent='마지막으로 체크한 곳 · '+lb[1]+' '+last[1]+'장'}
 function resume(){if(!resumeTarget)return;const b=allBooks.find(x=>x[0]===resumeTarget[0]),isNew=ne.some(x=>x[0]===b[0]),list=isNew?ne:old;openTestament(isNew?'new':'old');selectBook(b[0],b[1],b[2],document.querySelectorAll((isNew?'#newBooks':'#oldBooks')+' .book')[list.findIndex(x=>x[0]===b[0])],true);const el=grid.querySelector('[data-n="'+resumeTarget[1]+'"]');if(el){el.scrollIntoView({block:'center'});el.classList.add('pulse');setTimeout(()=>el.classList.remove('pulse'),2500)}}
 
+/* ---------- v2: 회독 · 목표 · 달력 · 추천 ---------- */
+function escHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function totalRead(){return Object.values(progress).reduce((n,a)=>n+a.length,0)}
+function fmtDate(d){return d?d.replace(/-/g,'.'):''}
+function currentAge(){return profile.birthYear?Math.max(0,new Date().getFullYear()-profile.birthYear):null}
+function updateGoalLine(){const age=currentAge();let main;if(age!==null){const done=rounds.length,left=age-done;main=left>0?`목표 ${age}독 · 현재 ${done}독 완료 · 앞으로 ${left}독 남음`:(left===0?`목표 ${age}독 · 현재 ${done}독 완료 · 목표를 채웠어요 🎉`:`목표 ${age}독 · 현재 ${done}독 완료 · 목표를 넘어섰어요 🎉`)}else main=`현재 ${rounds.length}독`;document.querySelectorAll('.goal-line').forEach(el=>el.textContent=main);const read=totalRead();document.querySelectorAll('.goal-sub').forEach(el=>el.textContent=goalText(Math.max(0,TOTAL_CHAPTERS-read)))}
+function updateRoundsRow(){const read=totalRead(),pct=Math.round(read/TOTAL_CHAPTERS*100),html=[];rounds.forEach(r=>{html.push(`<span class="round-chip">✓ ${r.round}독${r.completedAt?' · '+fmtDate(r.completedAt):''}${r.note?' · '+escHtml(r.note):''}</span>`)});if(read>0||rounds.length>0){html.push(`<span class="round-chip cur">${rounds.length+1}독째 · ${pct}%${read>=TOTAL_CHAPTERS?' 완독':''}</span>`)}document.querySelectorAll('.rounds-row').forEach(el=>{el.innerHTML=html.join('')})}
+function openModal(id){const el=document.getElementById(id);if(el)el.hidden=false}
+function closeModal(id){const el=document.getElementById(id);if(el)el.hidden=true}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal('goalModal');closeModal('roundModal')}});
+function openGoalModal(){document.getElementById('birthYearInput').value=profile.birthYear||'';previewGoal();renderRoundHistory();openModal('goalModal')}
+function previewGoal(){const v=document.getElementById('birthYearInput').value.trim(),el=document.getElementById('goalPreview');if(!v){el.textContent='비워 두면 나이 목표 없이 회독 수만 보여 드려요.';return}const y=Number(v);if(!Number.isInteger(y)||y<1900||y>2100){el.textContent='출생연도를 4자리로 입력해 주세요. (예: 1989)';return}const age=new Date().getFullYear()-y,done=rounds.length,left=Math.max(0,age-done);el.textContent=`만 ${age}세 기준 → 목표 ${age}독 · 현재 ${done}독 완료 · 앞으로 ${left}독 남음`}
+function saveGoal(){const v=document.getElementById('birthYearInput').value.trim();let y=null;if(v){y=Number(v);if(!Number.isInteger(y)||y<1900||y>2100){toast('출생연도를 다시 확인해 주세요');return}}profile.birthYear=y;saveJSON(KEY_PROFILE,profile);closeModal('goalModal');updateGoalLine();updateRoundsRow();toast(y?'목표를 저장했어요':'출생연도를 비웠어요')}
+function renderRoundHistory(){const box=document.getElementById('roundHistory'),read=totalRead();let html='<h4>회독 히스토리</h4>';if(!rounds.length)html+='<p class="rh-empty">아직 완료한 회독이 없어요.</p>';else html+=rounds.map(r=>`<div class="rh-item"><span><b>${r.round}독</b>${r.completedAt?' · '+fmtDate(r.completedAt):''}${r.note?' · '+escHtml(r.note):''}</span><button type="button" class="rh-del" onclick="deleteRound(${r.round})">삭제</button></div>`).join('');if(read>0&&read<TOTAL_CHAPTERS)html+=`<button type="button" class="rh-fresh" onclick="startFreshRound()">현재 체크한 ${read.toLocaleString()}장만 비우고 새 회독 시작</button>`;box.innerHTML=html}
+function deleteRound(n){if(!confirm(n+'독 기록을 지울까요?'))return;rounds=rounds.filter(r=>r.round!==n).sort((a,b)=>a.round-b.round);rounds.forEach((r,i)=>r.round=i+1);saveJSON(KEY_ROUNDS,rounds);renderRoundHistory();updateGoalLine();updateRoundsRow();previewGoal();toast('회독 기록을 지웠어요')}
+function startFreshRound(){if(!confirm('현재 체크한 장을 모두 비우고 새 회독을 시작할까요? 달력·연속 읽기·회독 기록은 그대로 남아요.'))return;progress={};last=null;saveJSON(KEY_PROGRESS,progress);try{localStorage.removeItem(KEY_LAST)}catch(e){}renderChapters();updateBookDone();updateSummary();updateTestamentSummary();updateResume();renderRoundHistory();toast('새 회독을 시작해요')}
+function openRoundModal(){const read=totalRead(),complete=read>=TOTAL_CHAPTERS;document.getElementById('roundLead').textContent=complete?`🎉 1,189장을 모두 읽었어요! ${rounds.length+1}독 완료를 기록할까요?`:`지금까지 ${read.toLocaleString()}장(1,189장 중 ${Math.round(read/TOTAL_CHAPTERS*100)}%)을 읽었어요. ${read<TOTAL_CHAPTERS?(TOTAL_CHAPTERS-read).toLocaleString()+'장이 남아 있지만, ':''}지금도 ${rounds.length+1}독 완료로 기록할 수 있어요.`;document.getElementById('roundNote').value='';document.getElementById('roundReset').checked=complete;openModal('roundModal')}
+function confirmRound(){const wasComplete=totalRead()>=TOTAL_CHAPTERS,note=document.getElementById('roundNote').value.trim().slice(0,60),doReset=document.getElementById('roundReset').checked,n=rounds.length+1;rounds.push({round:n,completedAt:localStamp(),note});saveJSON(KEY_ROUNDS,rounds);if(doReset){progress={};last=null;saveJSON(KEY_PROGRESS,progress);try{localStorage.removeItem(KEY_LAST)}catch(e){}}try{localStorage.removeItem(KEY_NOTIFIED);if(wasComplete&&!doReset)localStorage.setItem(KEY_NOTIFIED,String(rounds.length))}catch(e){}closeModal('roundModal');renderChapters();updateBookDone();updateSummary();updateTestamentSummary();updateResume();toast(n+'독 완료를 기록했어요'+(doReset?' · 새 회독을 시작해요':''))}
+function maybeCelebrate(){if(totalRead()<TOTAL_CHAPTERS)return;let notified=-1;try{notified=Number(localStorage.getItem(KEY_NOTIFIED))}catch(e){}if(notified===rounds.length)return;try{localStorage.setItem(KEY_NOTIFIED,String(rounds.length))}catch(e){}openRoundModal()}
+let calView=null;
+function updateCalendar(){renderCalendar()}
+function moveCal(delta){const now=new Date(),cur=now.getFullYear()*12+now.getMonth();if(!calView)calView={y:now.getFullYear(),m:now.getMonth()};let v=calView.y*12+calView.m+delta;if(v>cur)v=cur;if(v<cur-360)v=cur-360;calView={y:Math.floor(v/12),m:v%12};renderCalendar()}
+function renderCalendar(){const now=new Date(),curY=now.getFullYear(),curM=now.getMonth();if(!calView)calView={y:curY,m:curM};if(calView.y*12+calView.m>curY*12+curM)calView={y:curY,m:curM};const y=calView.y,m=calView.m,isCur=(y===curY&&m===curM),daysIn=new Date(y,m+1,0).getDate(),firstDow=new Date(y,m,1).getDay(),ym=y+'-'+String(m+1).padStart(2,'0'),set=new Set(readDays),today=localStamp();let monthCount=0;for(let d=1;d<=daysIn;d++)if(set.has(ym+'-'+String(d).padStart(2,'0')))monthCount++;document.getElementById('calMonth').textContent=y+'년 '+(m+1)+'월';document.getElementById('calSum').textContent=(isCur?'이번 달 ':(m+1)+'월 ')+monthCount+'일 읽었어요 · 누적 '+set.size+'일';const title=document.getElementById('calTitle');if(title)title.textContent=isCur?'이번 달 읽기':'읽기 달력';let cells=['일','월','화','수','목','금','토'].map(w=>`<span class="cal-week">${w}</span>`).join('');for(let i=0;i<firstDow;i++)cells+='<span class="cal-blank"></span>';for(let d=1;d<=daysIn;d++){const stamp=ym+'-'+String(d).padStart(2,'0'),isRead=set.has(stamp),isToday=stamp===today,isFuture=stamp>today;cells+=`<span class="cal-cell${isRead?' read':''}${isToday?' today':''}${isFuture?' future':''}" role="gridcell" aria-label="${m+1}월 ${d}일${isRead?' 읽음':''}${isToday?' 오늘':''}"${isToday?' aria-current="date"':''}>${d}</span>`}document.getElementById('calGrid').innerHTML=cells;document.getElementById('calNext').disabled=isCur}
+function unreadList(){const out=[];allBooks.forEach(b=>{const done=new Set(progress[b[0]]||[]);for(let n=1;n<=b[2];n++)if(!done.has(n))out.push({abbr:b[0],name:b[1],n})});return out}
+function nextUnreadIn(abbr){const b=allBooks.find(x=>x[0]===abbr),done=new Set(progress[abbr]||[]);for(let n=1;n<=b[2];n++)if(!done.has(n))return{abbr,name:b[1],n};return null}
+function planTargets(plan){if(plan==='psalm')return [nextUnreadIn('시'),nextUnreadIn('잠')].filter(Boolean);return unreadList().slice(0,plan==='5'?5:3)}
+function groupRuns(list){const runs=[];list.forEach(c=>{const last=runs[runs.length-1];if(last&&last.abbr===c.abbr&&c.n===last.hi+1)last.hi=c.n;else runs.push({abbr:c.abbr,name:c.name,lo:c.n,hi:c.n})});return runs}
+function runLabel(r){const u=r.abbr==='시'?'편':'장';return r.lo===r.hi?`${r.name} ${r.lo}${u}`:`${r.name} ${r.lo}~${r.hi}${u}`}
+function updateRecommendation(){const go=document.getElementById('recGo'),txt=document.getElementById('recText');if(!go||!txt)return;document.querySelectorAll('.rec-chips .chip').forEach(c=>c.classList.toggle('on',c.dataset.plan===profile.plan));const plan=PLANS.includes(profile.plan)?profile.plan:'3',targets=planTargets(plan);if(!targets.length){txt.textContent='모든 장을 다 읽었어요 🎉';go.disabled=true;return}go.disabled=false;txt.textContent='오늘: '+groupRuns(targets).map(runLabel).join(' · ')}
+function setPlan(plan){if(!PLANS.includes(plan))return;profile.plan=plan;saveJSON(KEY_PROFILE,profile);updateRecommendation()}
+function openRecommendation(){const plan=PLANS.includes(profile.plan)?profile.plan:'3',targets=planTargets(plan);if(!targets.length)return;const first=targets[0],isNew=ne.some(b=>b[0]===first.abbr),list=isNew?ne:old,idx=list.findIndex(b=>b[0]===first.abbr);openTestament(isNew?'new':'old');selectBook(first.abbr,first.name,list[idx][2],document.querySelectorAll((isNew?'#newBooks':'#oldBooks')+' .book')[idx],true);const inBook=targets.filter(t=>t.abbr===first.abbr).map(t=>t.n);grid.querySelectorAll('.ch').forEach(el=>{if(inBook.includes(+el.dataset.n)){el.classList.add('pulse');setTimeout(()=>el.classList.remove('pulse'),2600)}});const panel=document.getElementById('chapterPanel');if(panel)panel.scrollIntoView({block:'start'});const anchor=grid.querySelector('[data-n="'+first.n+'"]');if(anchor)anchor.scrollIntoView({block:'center'})}
+
 /* ---------- 첫 안내 ---------- */
 function showCoach(){let seen=false;try{seen=localStorage.getItem(KEY_COACH)==='1'}catch(e){}document.getElementById('coach').hidden=seen}
 function closeCoach(){try{localStorage.setItem(KEY_COACH,'1')}catch(e){}document.getElementById('coach').hidden=true}
 
 /* ---------- 백업 저장 / 불러오기(현재 기록과 합침) ---------- */
-function exportData(){const json=JSON.stringify({app:'bible-path',version:1,exported:localStamp(),progress,readDays,last},null,1),name='말씀의길-기록-'+localStamp()+'.json';try{const file=new File([json],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:'말씀의 길 기록'}).catch(()=>{});return}}catch(e){}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([json],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('기록 파일을 저장했어요')}
-function importData(file){if(!file)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||d.app!=='bible-path')throw 0;const p=sanitizeProgress(d.progress);Object.keys(p).forEach(k=>{progress[k]=[...new Set((progress[k]||[]).concat(p[k]))].sort((a,b)=>a-b)});readDays=[...new Set(readDays.concat(sanitizeDays(d.readDays)))];saveJSON(KEY_PROGRESS,progress);saveJSON(KEY_DAYS,readDays);renderChapters();updateBookDone();updateStreak();updateSummary();updateTestamentSummary();updateResume();toast('기록을 불러왔어요 (현재 기록과 합쳤어요)')}catch(e){toast('올바른 기록 파일이 아니에요')}};r.readAsText(file)}
+function exportData(){const json=JSON.stringify({app:'bible-path',version:2,exported:localStamp(),progress,readDays,last,rounds,profile},null,1),name='말씀의길-기록-'+localStamp()+'.json';try{const file=new File([json],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:'말씀의 길 기록'}).catch(()=>{});return}}catch(e){}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([json],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('기록 파일을 저장했어요')}
+function importData(file){if(!file)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||d.app!=='bible-path')throw 0;const p=sanitizeProgress(d.progress);Object.keys(p).forEach(k=>{progress[k]=[...new Set((progress[k]||[]).concat(p[k]))].sort((a,b)=>a-b)});readDays=[...new Set(readDays.concat(sanitizeDays(d.readDays)))];saveJSON(KEY_PROGRESS,progress);saveJSON(KEY_DAYS,readDays);if(Array.isArray(d.rounds)){const map=new Map(rounds.map(x=>[x.round,x]));sanitizeRounds(d.rounds).forEach(x=>{const cur=map.get(x.round);if(!cur)map.set(x.round,x);else if(!cur.note&&x.note)cur.note=x.note});rounds=[...map.values()].sort((a,b)=>a.round-b.round);rounds.forEach((x,i)=>x.round=i+1);saveJSON(KEY_ROUNDS,rounds)}if(d.profile&&typeof d.profile==='object'){const ip=sanitizeProfile(d.profile);if(ip.birthYear)profile.birthYear=ip.birthYear;if(PLANS.includes(d.profile.plan))profile.plan=ip.plan;saveJSON(KEY_PROFILE,profile)}renderChapters();updateBookDone();updateStreak();updateSummary();updateTestamentSummary();updateResume();toast('기록을 불러왔어요 (현재 기록과 합쳤어요)')}catch(e){toast('올바른 기록 파일이 아니에요')}};r.readAsText(file)}
 
 /* ---------- 시작 ---------- */
 document.getElementById('pageProgress').appendChild(document.querySelector('#homeView .progress').cloneNode(true));
