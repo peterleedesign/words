@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bible-path-v5';
+const CACHE_NAME = 'bible-path-v6';
 const CORE_FILES = ['./', './index.html', './manifest.webmanifest'];
 const ICON_FILES = ['./icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 

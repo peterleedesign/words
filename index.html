@@ -44,12 +44,15 @@ body.dark .new .t-icon{background:#5d3b49;color:#fbdce6;box-shadow:inset 0 0 0 1
 .book.done:not(.active):not(:hover){background:var(--card);border-color:#e9edef}
 body.dark .book.done:not(.active):not(:hover){border-color:var(--line)}
 /* ===== v2: 오늘의 추천 · 잔디 달력 · 회독/목표 · 모달 ===== */
-:root{--cal-read:#f3ead8;--cal-read-line:#e2d1ae;--cal-read-ink:#7c5c28}
-body.dark{--cal-read:#3b3323;--cal-read-line:#685737;--cal-read-ink:#f1dcae}
+:root{--cal-read:#f4e8d0;--cal-read-line:#dfc99c;--cal-read-ink:#74531d}
+body.dark{--cal-read:#3d3423;--cal-read-line:#6b5938;--cal-read-ink:#f3dfb3}
 .rec-card,.cal-card{border:1px solid var(--line);border-radius:17px;padding:18px 20px 16px;margin:0 0 14px;background:var(--card)}
+.cal-card{padding:13px 18px 10px}
 .rec-head,.cal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .rec-card h2,.cal-card h2{font-size:15px;margin:0 0 3px;letter-spacing:-.02em}
+.cal-card h2{margin:0 0 1px;line-height:1.3}
 .rec-sub,.cal-sum{font-size:11px;color:var(--muted);margin:0}
+.cal-sum{line-height:1.3}
 .rec-chips{display:flex;gap:7px;flex-wrap:wrap;margin:13px 0 12px}
 .chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 12px;font-size:12px;color:var(--muted);line-height:1.2;transition:.15s}
 .chip small{font-size:10px;color:#a2aaae;margin-left:3px}
@@ -68,16 +71,15 @@ body.dark .rec-go .rec-arrow{color:var(--gold)}
 .cal-btn:hover:not(:disabled){border-color:#aebfc7;color:var(--ink)}
 .cal-btn:disabled{opacity:.3;cursor:default}
 .cal-month{font-size:12px;font-weight:650;min-width:82px;text-align:center;letter-spacing:-.01em}
-.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:12px}
-.cal-week{font-size:10px;color:#9aa5ab;text-align:center;padding-bottom:2px}
-.cal-blank{aspect-ratio:1/.92}
-.cal-cell{position:relative;aspect-ratio:1/.92;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#7f8c93;border:1px solid transparent}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:8px}
+.cal-week{font-size:10px;line-height:1.25;color:#9aa5ab;text-align:center;padding-bottom:0}
+.cal-blank{height:32px}
+.cal-cell{position:relative;height:32px;padding:0;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;color:#7f8c93;border:1px solid transparent}
 .cal-cell.future{color:#b7c0c5}
 .cal-cell.read{background:var(--cal-read);border-color:var(--cal-read-line);color:var(--cal-read-ink);font-weight:700}
-.cal-cell.read:after{content:"";position:absolute;left:50%;bottom:4px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--gold)}
 .cal-cell.today{border-color:var(--gold);box-shadow:inset 0 0 0 1.5px var(--gold);color:var(--ink);font-weight:700}
 .cal-cell.read.today{color:var(--cal-read-ink)}
-.cal-legend{display:flex;align-items:center;gap:6px;font-size:10px;color:#9aa5ab;margin:9px 0 0;justify-content:flex-end}
+.cal-legend{display:flex;align-items:center;gap:6px;font-size:10px;color:#9aa5ab;margin:6px 0 0;justify-content:flex-end}
 .cal-legend i{display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--cal-read);border:1px solid var(--cal-read-line)}
 .cal-legend b{display:inline-block;width:10px;height:10px;border-radius:3px;border:1.5px solid var(--gold);margin-left:6px}
 .goal-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px}
@@ -119,7 +121,7 @@ body.dark .rec-go .rec-arrow{color:var(--gold)}
 .btn-main{border:1px solid #b99a63;background:var(--gold);color:#fff}
 body.dark .btn-main{color:#1b1810}
 .footer-ver{font-size:10px;color:#b3babc;letter-spacing:.03em}
-@media(max-width:680px){.rec-card,.cal-card{padding:15px 15px 13px;border-radius:15px}.rec-go{font-size:13px;padding:12px 13px}.chip{padding:6px 10px;font-size:11px}.cal-grid{gap:3px}.cal-cell{font-size:11px;border-radius:8px}.cal-cell.read:after{bottom:3px}.cal-month{min-width:74px;font-size:11px}.goal-row .goal-line{font-size:12px}}
+@media(max-width:680px){.rec-card{padding:15px 15px 13px;border-radius:15px}.cal-card{padding:11px 12px 9px;border-radius:15px}.rec-go{font-size:13px;padding:12px 13px}.chip{padding:6px 10px;font-size:11px}.cal-grid{gap:4px;margin-top:7px}.cal-blank{height:30px}.cal-cell{height:30px;font-size:12px;border-radius:7px}.cal-month{min-width:74px;font-size:11px}.goal-row .goal-line{font-size:12px}}
 </style>
 </head>
 <body><script>try{if(localStorage.getItem("bibleTheme")==="dark")document.body.classList.add("dark")}catch(e){}</script><div class="app"><header class="top"><button class="brand" onclick="showHome()" aria-label="메인 화면으로"><span class="mark"><img src="./icons/icon-192.png" alt=""></span>말씀의 길</button><div class="topright"><span class="tagline">나의 읽기 기록　·　꾸준히, 천천히　</span><button class="link" id="themeToggle" onclick="toggleTheme()">◐ 다크모드</button></div></header>
