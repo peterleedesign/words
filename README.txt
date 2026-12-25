@@ -1,4 +1,4 @@
-말씀의 길 — 성경 읽기 기록 PWA (v2.3)
+말씀의 길 — 성경 읽기 기록 PWA (v2.4)
 
 구성
 - index.html, manifest.webmanifest, service-worker.js
@@ -12,7 +12,7 @@
 
 업데이트
 - index.html을 수정해 다시 올리면, 다음 온라인 실행/새로고침에서 변경사항을 불러옵니다. 오프라인일 때는 마지막으로 캐시된 화면을 엽니다.
-- 아이콘이나 service-worker.js의 파일 목록을 바꿨다면 service-worker.js 맨 위 CACHE_NAME(bible-path-v10)의 숫자를 올려 주세요.
+- 아이콘이나 service-worker.js의 파일 목록을 바꿨다면 service-worker.js 맨 위 CACHE_NAME(bible-path-v11)의 숫자를 올려 주세요.
 - iPhone은 상태 표시줄 설정을 '홈 화면에 추가'할 때 한 번만 읽습니다. 이전 버전을 이미 추가해 두었다면 삭제 후 다시 추가해야 새 설정이 적용됩니다.
 
 사용법
