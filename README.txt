@@ -1,4 +1,4 @@
-말씀의 길 — 성경 읽기 기록 PWA (v3.0)
+말씀의 길 — 성경 읽기 기록 PWA (v3.1)
 
 구성
 - index.html, manifest.webmanifest, service-worker.js
@@ -11,9 +11,9 @@
 3. Android Chrome은 메뉴에서 '앱 설치' 또는 '홈 화면에 추가'를 선택합니다.
 4. iPhone Safari는 공유 버튼을 누르고 '홈 화면에 추가'를 선택합니다.
 
-언어 (한국어 / English · v3.0)
+언어 (한국어 / English · v3.1)
 - 첫 방문 시(저장된 언어 선택이 없을 때) 브라우저 언어를 보고 자동으로 엽니다. navigator.language가 ko로 시작하면 한국어(ko), 그 외(영어 등)는 English(en)입니다.
-- 헤더 오른쪽의 작은 'KO | EN' 버튼(테마 버튼 왼쪽)으로 언제든 바로 전환할 수 있고, 고른 언어는 기기에 저장됩니다(localStorage 'bibleLang'). 새로고침해도 유지됩니다.
+- 맨 아래 푸터 오른쪽 끝의 작은 'KO | EN' 필 버튼으로 언제든 바로 전환할 수 있고, 고른 언어는 기기에 저장됩니다(localStorage 'bibleLang'). 새로고침해도 유지됩니다. (v3.1에서 헤더에서 푸터로 이동)
 - 언어를 바꾸면 화면 전체가 즉시 다시 그려집니다: 브랜드 이름(말씀의 길 ↔ Path of the Word), <title>, 히어로 문구, 구약/신약, 66권 영문 정식 명칭과 약자(Genesis/Gen ~ Revelation/Rev), 오늘의 추천 읽기, 이번 달 달력(요일 Sun~Sat, 영문 월 이름), 성경 완독 여정(장·일·실시간 계산기·최장 연속), 모든 모달, 토스트, 확인 창, 플레이스홀더, 버튼 텍스트, <html lang>.
 - English 모드의 완독 축하 팝업 번역본 프리셋은 NIV · ESV · KJV · NRSV · WEB · Custom이고, 날짜는 영국식(15 December 2026)으로 표시됩니다. 한국어 모드의 번역본 프리셋(새번역 · 개역개정 · 쉬운성경 · 우리말성경 · 흠정역 · 공동번역)과 날짜 표기는 기존 그대로입니다.
 - 기존 저장 데이터(장 체크 bibleProgress · 읽은 날 bibleReadDays · 마지막 읽은 곳 bibleLast · 회독 bibleRounds · 목표 bibleProfile · 계산기 bibleDaily · 테마 bibleTheme · 첫 안내 bibleCoach · 완독 알림 bibleDoneNotified)는 언어와 관계없이 100% 호환됩니다. 책 데이터의 첫 값(예: '창')은 저장 키이므로 번역하지 않습니다.
@@ -21,7 +21,7 @@
 
 업데이트
 - index.html을 수정해 다시 올리면, 다음 온라인 실행/새로고침에서 변경사항을 불러옵니다. 오프라인일 때는 마지막으로 캐시된 화면을 엽니다.
-- 아이콘이나 service-worker.js의 파일 목록을 바꿨다면 service-worker.js 맨 위 CACHE_NAME(bible-path-v14)의 숫자를 올려 주세요.
+- 아이콘이나 service-worker.js의 파일 목록을 바꿨다면 service-worker.js 맨 위 CACHE_NAME(bible-path-v15)의 숫자를 올려 주세요.
 - iPhone은 상태 표시줄 설정을 '홈 화면에 추가'할 때 한 번만 읽습니다. 이전 버전을 이미 추가해 두었다면 삭제 후 다시 추가해야 새 설정이 적용됩니다.
 
 사용법
@@ -43,4 +43,4 @@
 - '회독 완료 기록하기' · '기록 백업' · '백업 불러오기' · '읽기 기록 초기화': 카드 하단에 두 줄로 정리되어 있고, '회독 완료 기록하기'는 골드 강조 버튼, '읽기 기록 초기화'는 붉은 경고 버튼입니다. '기록 백업 / 백업 불러오기'는 기록(장 체크·읽은 날·회독·목표 설정 포함)을 JSON 파일로 저장하고, 불러오면 현재 기록과 합칩니다. 이전 버전(v1) 백업 파일도 그대로 불러올 수 있습니다.
 - 여러 장을 쓸어 체크/해제하면 '되돌리기' 버튼이 잠깐 나타납니다.
 - 새 버전이 배포되면 '새로고침' 안내가 뜹니다. (service-worker.js의 CACHE_NAME 숫자를 올려야 알림이 뜹니다.)
-- 푸터: Made by Mosaic Atelier · v3.0 (개인 이메일·개인정보 표기는 없습니다.)
+- 푸터: 왼쪽 'Made by Mosaic Atelier · v3.1', 오른쪽 끝 'KO | EN' 언어 토글 (개인 이메일·개인정보 표기는 없습니다.)
